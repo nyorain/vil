@@ -125,7 +125,7 @@ bool splittable(const RenderPassDesc& desc, unsigned split) {
 	// (attachmentID, subpassID, sequenceID)
 	// When an attachment A is written in subpass S, it is moved to
 	// state (A, S, 0). Initially all attachments A start in state (A, u32(-1), 0).
-	// 'sequenceID' is only used to seperate between partially executed
+	// 'sequenceID' is only used to separate between partially executed
 	// render passes, when the split is performed.
 	// Splitting is mainly a problem for certain ordering of resolve attachments.
 	// When attachment A is resolved into B, the current state of A becomes the
