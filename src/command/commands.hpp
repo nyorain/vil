@@ -6,7 +6,6 @@
 #include <util/dlg.hpp>
 #include <util/linalloc.hpp>
 #include <nytl/flags.hpp>
-#include <nytl/span.hpp>
 
 // See ~Command. Keep in mind that we use a custom per-CommandRecord allocator
 // for all Commands, that's why we can use span<> here without the referenced

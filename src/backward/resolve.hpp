@@ -1,9 +1,9 @@
 #pragma once
 
-#include <nytl/span.hpp>
 #include <util/linalloc.hpp>
 #include <string>
 #include <vector>
+#include <span>
 
 namespace backward {
 

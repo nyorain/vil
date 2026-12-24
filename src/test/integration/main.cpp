@@ -312,7 +312,7 @@ int main() {
 	fpCreateDebugUtilsMessengerEXT(ini, &dumci, nullptr, &debugMessenger);
 
 	gSetup.ini = ini;
-	layer_init_instance_dispatch_table(gSetup.ini, &gSetup.iniDispatch,
+	vkuInitInstanceDispatchTable(gSetup.ini, &gSetup.iniDispatch,
 		&vkGetInstanceProcAddr);
 
 	// init device
@@ -428,7 +428,7 @@ int main() {
 	gSetup.qfam2 = qfamAsyncCompute;
 	gSetup.queue = queueGfx;
 	gSetup.queue2 = queueCompute;
-	layer_init_device_dispatch_table(gSetup.dev, &gSetup.dispatch, &vkGetDeviceProcAddr);
+	vkuInitDeviceDispatchTable(gSetup.dev, &gSetup.dispatch, &vkGetDeviceProcAddr);
 
 	// run tests
 	auto pattern = nullptr;

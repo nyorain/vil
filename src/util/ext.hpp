@@ -4,7 +4,6 @@
 #include <util/dlg.hpp>
 #include <util/linalloc.hpp>
 #include <nytl/functionTraits.hpp>
-#include <nytl/span.hpp>
 #include <vector>
 
 namespace vil {

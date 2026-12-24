@@ -7,7 +7,6 @@
 #include <util/syncedMap.hpp>
 #include <util/debugMutex.hpp>
 #include <util/profiling.hpp>
-#include <nytl/span.hpp>
 
 #include <vk/vulkan.h>
 #include <vk/vk_layer.h>

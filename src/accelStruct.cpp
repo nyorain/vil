@@ -5,7 +5,7 @@
 #include <shader.hpp>
 #include <threadContext.hpp>
 #include <nytl/matOps.hpp>
-#include <util/fmt.hpp>
+#include <imgio/format.hpp>
 #include <vkutil/enumString.hpp>
 #include <vk/format_utils.h>
 

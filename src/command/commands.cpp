@@ -14,7 +14,6 @@
 #include <accelStruct.hpp>
 #include <gencmd.hpp>
 #include <threadContext.hpp>
-#include <nytl/span.hpp>
 #include <util/util.hpp>
 #include <util/ext.hpp>
 #include <gui/gui.hpp>

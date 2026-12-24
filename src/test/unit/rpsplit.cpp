@@ -1,6 +1,5 @@
 #include "../bugged.hpp"
 #include <rp.hpp>
-#include <nytl/span.hpp>
 
 using namespace vil;
 

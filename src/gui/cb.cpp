@@ -1156,7 +1156,7 @@ std::string readStartup() {
 	}
 
 	auto target = fs::read_symlink(defaultPath);
-	auto stem = target.stem().u8string();
+	auto stem = target.stem().string();
 	if(stem.find(serializeFilePrefix) != 0) {
 		dlg_error("Invalid default symlink, target {}", target);
 		return {};
@@ -1189,7 +1189,7 @@ void CommandRecordGui::showLoadPopup() {
 					continue;
 				}
 
-				auto stem = entry.path().stem().u8string();
+				auto stem = entry.path().stem().string();
 				if(stem.find(serializeFilePrefix) != 0) {
 					continue;
 				}

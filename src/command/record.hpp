@@ -1,7 +1,6 @@
 #pragma once
 
 #include <fwd.hpp>
-#include <nytl/span.hpp>
 #include <util/linalloc.hpp>
 #include <util/intrusive.hpp>
 #include <util/debugMutex.hpp>

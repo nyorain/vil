@@ -1,10 +1,10 @@
 #pragma once
 
-#include <nytl/span.hpp>
 #include <util/linalloc.hpp>
+#include <span>
 
 namespace backward {
 
-vil::span<void*> load_here(vil::LinAllocator& alloc, size_t depth);
+std::span<void*> load_here(vil::LinAllocator& alloc, size_t depth);
 
 } // namespace backward

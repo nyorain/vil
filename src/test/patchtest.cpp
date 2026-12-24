@@ -9,7 +9,6 @@
 #include <cstring>
 #include <algorithm>
 
-#include <nytl/span.hpp>
 #include <util/buffmt.hpp>
 #include <util/linalloc.hpp>
 

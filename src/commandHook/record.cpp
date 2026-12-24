@@ -5,7 +5,6 @@
 #include <command/record.hpp>
 #include <command/commands.hpp>
 #include <util/util.hpp>
-#include <util/fmt.hpp>
 #include <util/buffmt.hpp>
 #include <util/chain.hpp>
 #include <nytl/bytes.hpp>
@@ -21,6 +20,7 @@
 #include <rp.hpp>
 #include <ds.hpp>
 #include <vk/format_utils.h>
+#include <imgio/format.hpp>
 #include <spirv_cross.hpp>
 #include <numeric>
 
@@ -446,7 +446,7 @@ u32 CommandHookRecord::vertexCountHint(const DrawCmdBase& bcmd, const RecordInfo
 			cmds = cmds.first(count);
 		}
 		return std::accumulate(cmds.begin(), cmds.end(), 0u,
-			[](auto& a, auto& b) { return a + b.vertexCount; });
+			[](auto&& a, auto&& b) { return a + b.vertexCount; });
 	} else if(auto* dcmd = commandCast<const DrawMultiIndexedCmd*>(&bcmd); dcmd) {
 		auto cmds = dcmd->indexInfos;
 		if(info.ops.vertexCmd != u32(-1)) {
@@ -454,7 +454,7 @@ u32 CommandHookRecord::vertexCountHint(const DrawCmdBase& bcmd, const RecordInfo
 			cmds = cmds.first(count);
 		}
 		return std::accumulate(cmds.begin(), cmds.end(), 0u,
-			[](auto& a, auto& b) { return a + b.indexCount; });
+			[](auto&& a, auto&& b) { return a + b.indexCount; });
 	} else {
 		dlg_fatal("Unsupported draw command");
 		return 0u;

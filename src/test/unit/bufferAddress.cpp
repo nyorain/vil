@@ -1,7 +1,6 @@
 #include "../bugged.hpp"
 #include <device.hpp>
 #include <buffer.hpp>
-#include <nytl/span.hpp>
 
 namespace vil {
 

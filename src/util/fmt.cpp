@@ -12,6 +12,7 @@ namespace vil {
 using nytl::read;
 using nytl::write;
 
+#if 0
 // - https://en.wikipedia.org/wiki/SRGB (conversion matrices from here)
 // - https://www.w3.org/Graphics/Color/srgb
 double linearToSRGB(double linear) {
@@ -48,7 +49,6 @@ Vec4d srgbToLinear(Vec4d v) {
 struct FormatReader {
 	template<std::size_t N, typename T, u32 Fac, bool SRGB>
 	static void call(span<const std::byte>& src, Vec4d& dst) {
-		using nytl::vec::operators::operator/;
 		auto ret = read<Vec<N, T>>(src);
 		// TODO: strictly speaking we have to clamp for normed formats
 		// (so that we can't ever get 1.0..01 for SNORM formats)
@@ -107,7 +107,6 @@ struct FormatReader {
 
 		// TODO: strictly speaking we have to clamp for normed formats
 		// (so that we can't ever get 1.0..01 for SNORM formats)
-		using nytl::vec::operators::operator/;
 
 		if constexpr(SRGB) {
 			static_assert(!Signed && Norm);
@@ -631,5 +630,6 @@ Vec3f e5b9g9r9ToRgb(u32 ebgr) {
 		scale * ((ebgr >> 18) & 0b111111111u),
 	};
 }
+#endif
 
 } // namespace vil

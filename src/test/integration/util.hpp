@@ -7,7 +7,6 @@
 #include <vk/object_types.h>
 #include <util/dlg.hpp>
 #include <util/handleCast.hpp>
-#include <nytl/span.hpp>
 
 using nytl::span;
 

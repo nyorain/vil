@@ -2,7 +2,6 @@
 #include <gui/gui.hpp>
 #include <gui/util.hpp>
 #include <util/util.hpp>
-#include <util/fmt.hpp>
 #include <nytl/vecOps.hpp>
 #include <device.hpp>
 #include <queue.hpp>
@@ -14,6 +13,7 @@
 #include <vkutil/sync.hpp>
 #include <vkutil/cmd.hpp>
 #include <imgio/image.hpp>
+#include <imgio/format.hpp>
 #include <gui/fontAwesome.hpp>
 
 namespace vil {
@@ -612,7 +612,7 @@ void ImageViewer::drawImageArea(Draw& draw) {
 				value = Vec4d(read<Vec4f>(data));
 			} else {
 				auto data = rb.own.data();
-				value = read(format_, data);
+				value = read(imgio::Format(format_), data);
 			}
 
 			imGuiText("Position: {}, {} | Format {}",

@@ -3,7 +3,6 @@
 #include <fwd.hpp>
 #include <vector>
 #include <cstring>
-#include <nytl/span.hpp>
 #include <util/linalloc.hpp>
 #include <vk/vulkan.h>
 

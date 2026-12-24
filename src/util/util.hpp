@@ -5,7 +5,6 @@
 #include <vk/vulkan.h>
 #include <nytl/vec.hpp>
 #include <nytl/bytes.hpp>
-#include <nytl/span.hpp>
 #include <cstring>
 #include <memory>
 #include <vector>
@@ -107,22 +106,22 @@ auto find_if(C&& c, F&& f) {
 }
 
 // C++20: std::erase_if. Impl from cppreference
-template<class T, class Alloc, class Pred>
-std::size_t erase_if(std::vector<T,Alloc>& c, Pred pred) {
-	auto it = std::remove_if(c.begin(), c.end(), pred);
-	auto r = std::distance(it, c.end());
-	c.erase(it, c.end());
-	return r;
-}
+// template<class T, class Alloc, class Pred>
+// std::size_t erase_if(std::vector<T,Alloc>& c, Pred pred) {
+// 	auto it = std::remove_if(c.begin(), c.end(), pred);
+// 	auto r = std::distance(it, c.end());
+// 	c.erase(it, c.end());
+// 	return r;
+// }
 
 // C++20: std::bit_cast
-template<typename T, typename O>
-auto bit_cast(const O& src) {
-	static_assert(BytesConvertible<T> && BytesConvertible<O> && sizeof(T) == sizeof(O));
-	T ret;
-	std::memcpy(static_cast<void*>(&ret), static_cast<const void*>(&src), sizeof(src));
-	return ret;
-}
+// template<typename T, typename O>
+// auto bit_cast(const O& src) {
+// 	static_assert(BytesConvertible<T> && BytesConvertible<O> && sizeof(T) == sizeof(O));
+// 	T ret;
+// 	std::memcpy(static_cast<void*>(&ret), static_cast<const void*>(&src), sizeof(src));
+// 	return ret;
+// }
 
 template<typename C>
 void ensureSize(C& container, std::size_t size) {
@@ -335,5 +334,9 @@ int findSubstrCI(const T& haystack, const O& needle) {
     auto it = std::search(haystack.begin(), haystack.end(), needle.begin(), needle.end(), cmp);
 	return it == haystack.end() ? -1 : it - haystack.begin();
 }
+
+
+u32 indexSize(VkIndexType type);
+u32 readIndex(VkIndexType type, ReadBuf& data);
 
 } // namespace vil

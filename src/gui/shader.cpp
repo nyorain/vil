@@ -312,6 +312,7 @@ void ShaderDebugger::draw() {
 		}
 	}
 
+	using nytl::fullcmp::operator!=;
 	auto changed = prevID != invocationID_;
 	if(changed && patch_.current.hook) {
 		updateHooks(*gui_->dev().commandHook);

@@ -9,7 +9,6 @@
 #include <util/f16.hpp>
 #include <util/util.hpp>
 #include <util/spirv.hpp>
-#include <util/fmt.hpp>
 #include <util/buffmt.hpp>
 #include <device.hpp>
 #include <shader.hpp>
@@ -17,6 +16,7 @@
 #include <pipe.hpp>
 #include <command/commands.hpp>
 #include <nytl/transform.hpp>
+#include <imgio/format.hpp>
 #include <imgui/imgui.h>
 #include <imgui/imgui_internal.h>
 #include <vk/format_utils.h>
@@ -57,7 +57,7 @@ void printFormat(VkFormat format, span<const std::byte> src, u32 precision) {
 	// TODO: not all formats covered
 	//   support compresssed formats? See ioFormat in util.cpp
 
-	Vec4d val = read(format, src);
+	Vec4d val = imgio::read(imgio::Format(format), src);
 
 	if(FormatIsSFLOAT(format)) {
 		return printFormat<double>(numChannels, val, precision);
@@ -121,7 +121,7 @@ AABB3f bounds(VkFormat format, ReadBuf data, u32 stride, bool useW, bool flipY) 
 
 	while(data.size() >= stride) {
 		auto rem = data.subspan(stride);
-		auto pos4 = read(format, data);
+		auto pos4 = imgio::read(imgio::Format(format), data);
 		auto pos3 = Vec3f(pos4);
 
 		if(useW) {
@@ -165,7 +165,7 @@ AABB3f bounds(VkFormat vertFormat, ReadBuf vertData, u32 vertStride,
 		dlg_assert_or(ind * vertStride < vertData.size(), continue);
 
 		auto vertBuf = vertData.subspan(ind * vertStride);
-		auto pos = Vec3f(read(vertFormat, vertBuf));
+		auto pos = Vec3f(imgio::read(imgio::Format(vertFormat), vertBuf));
 
 		min = vec::cw::min(min, pos);
 		max = vec::cw::max(max, pos);

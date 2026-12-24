@@ -191,7 +191,7 @@ void annotateCapture(const spc::Compiler& compiler, const spc::SPIRType& structT
 			continue;
 		}
 
-		XfbCapture cap {};
+		XfbCapture cap;
 		auto baseSize = fillInType(mtype, cap);
 		if(baseSize == u32(-1)) {
 			continue;

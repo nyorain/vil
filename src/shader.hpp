@@ -27,6 +27,7 @@ ShaderSpecialization createShaderSpecialization(const VkSpecializationInfo*);
 bool operator==(const ShaderSpecialization& a, const ShaderSpecialization& b);
 
 struct XfbCapture {
+	XfbCapture() = default;
 	~XfbCapture(); // = default
 	XfbCapture(XfbCapture&&) noexcept = default;
 	XfbCapture& operator=(XfbCapture&&) noexcept = default;

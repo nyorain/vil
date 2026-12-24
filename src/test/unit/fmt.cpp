@@ -1,11 +1,12 @@
 #include <util/util.hpp>
-#include <util/fmt.hpp>
+#include <imgio/format.hpp>
 #include <vkutil/enumString.hpp>
 #include <vk/format_utils.h>
 #include "../bugged.hpp"
 #include "../approx.hpp"
 
 using namespace vil;
+using namespace imgio;
 
 namespace vil::bugged {
 
@@ -26,7 +27,7 @@ TEST(unit_fmt_simple) {
 	// uint
 	{
 		auto buf = texelBuf;
-		auto colors = vil::read(VK_FORMAT_R8G8B8A8_UINT, buf);
+		auto colors = read(imgio::Format(VK_FORMAT_R8G8B8A8_UINT), buf);
 		EXPECT(u32(colors[0]), vals[0]);
 		EXPECT(u32(colors[1]), vals[1]);
 		EXPECT(u32(colors[2]), vals[2]);
@@ -36,7 +37,7 @@ TEST(unit_fmt_simple) {
 	// uscaled
 	{
 		auto buf = texelBuf;
-		auto colors = vil::read(VK_FORMAT_R8G8B8A8_USCALED, buf);
+		auto colors = read(imgio::Format(VK_FORMAT_R8G8B8A8_USCALED), buf);
 		EXPECT(u32(colors[0]), vals[0]);
 		EXPECT(u32(colors[1]), vals[1]);
 		EXPECT(u32(colors[2]), vals[2]);
@@ -46,7 +47,7 @@ TEST(unit_fmt_simple) {
 	// unorm
 	{
 		auto buf = texelBuf;
-		auto colors = vil::read(VK_FORMAT_R8G8B8A8_UNORM, buf);
+		auto colors = read(Format(VK_FORMAT_R8G8B8A8_UNORM), buf);
 		EXPECT(colors[0], approx(vals[0] / 255.f));
 		EXPECT(colors[1], approx(vals[1] / 255.f));
 		EXPECT(colors[2], approx(vals[2] / 255.f));
@@ -56,7 +57,7 @@ TEST(unit_fmt_simple) {
 	// uint but swizzled
 	{
 		auto buf = texelBuf;
-		auto colors = vil::read(VK_FORMAT_B8G8R8A8_UINT, buf);
+		auto colors = read(Format(VK_FORMAT_B8G8R8A8_UINT), buf);
 		EXPECT(u32(colors[0]), vals[2]);
 		EXPECT(u32(colors[1]), vals[1]);
 		EXPECT(u32(colors[2]), vals[0]);
@@ -80,7 +81,7 @@ TEST(unit_fmt_packed) {
 
 	// read
 	auto texelBuf = ReadBuf(bytes(packed));
-	auto colors = vil::read(format, texelBuf);
+	auto colors = read(Format(format), texelBuf);
 
 	EXPECT(u32(colors[0]), red);
 	EXPECT(u32(colors[1]), green);
@@ -90,7 +91,7 @@ TEST(unit_fmt_packed) {
 	// write
 	u32 dst;
 	auto dstBuf = bytes(dst);
-	vil::write(format, dstBuf, colors);
+	write(Format(format), dstBuf, colors);
 
 	const auto packedRed = dst & ((1 << 10) - 1);
 	dst >>= 10;
@@ -146,10 +147,10 @@ TEST(unit_fmt_read_write) {
 
 		std::byte buf[100];
 		auto writeSpan = bytes(buf);
-		write(fmt, writeSpan, vals);
+		write(Format(fmt), writeSpan, vals);
 
 		auto readSpan = ReadBuf(bytes(buf));
-		auto newVals = read(fmt, readSpan);
+		auto newVals = read(Format(fmt), readSpan);
 
 		auto count = FormatComponentCount(fmt);
 		for(auto i = 0u; i < count; ++i) {

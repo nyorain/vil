@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <type_traits>
 #include <memory>
-#include <nytl/fwd/span.hpp>
+#include <span>
 #include <nytl/fwd/flags.hpp>
 
 namespace vil {
@@ -226,6 +226,7 @@ struct BufferSpan;
 // nytl/bytes
 namespace nytl {
 
+using std::span;
 using ReadBuf = span<const std::byte>;
 using WriteBuf = span<std::byte>;
 

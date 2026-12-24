@@ -48,7 +48,6 @@
 
 #include <spirv_cross.hpp>
 
-#include <nytl/span.hpp>
 #include <nytl/vec.hpp>
 #include <nytl/vecOps.hpp>
 #include <nytl/flags.hpp>

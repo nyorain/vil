@@ -5,7 +5,6 @@
 #include <vk/vulkan.h>
 #include <util/camera.hpp>
 #include <nytl/vec.hpp>
-#include <nytl/span.hpp>
 #include <nytl/matOps.hpp>
 #include <vector>
 #include <optional>

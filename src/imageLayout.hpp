@@ -2,7 +2,6 @@
 
 #include <fwd.hpp>
 #include <vk/vulkan.h>
-#include <nytl/span.hpp>
 #include <threadContext.hpp>
 #include <vector>
 

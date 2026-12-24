@@ -16,7 +16,7 @@ project('VIL', ['c', 'cpp'],
 		'zlib:werror=false',
 
 		'warning_level=3',
-		'cpp_std=c++17',
+		'cpp_std=c++20',
 		# NOTE: this will cause issues on old msvc versions, with new
 		# meson versions. You need at least visual studio 19.28, see
 		# https://github.com/mesonbuild/meson/pull/7967 (already in the last
@@ -517,9 +517,7 @@ endif
 # windows.h keeps breaking my applications and will to live
 pch = []
 if not with_win32 or not with_tracy
-	# TODO: fix. We want to use pch unless we are frequently editing shaders
-	# See https://github.com/mesonbuild/meson/issues/10882
-	# pch = 'src/pch.hpp'
+	pch = 'src/pch.hpp'
 endif
 
 # building as separate lib as ugly workaround for gcc pch warning issue

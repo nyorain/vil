@@ -1,7 +1,6 @@
 #pragma once
 
 #include <fwd.hpp>
-#include <nytl/span.hpp>
 #include <nytl/bytes.hpp>
 #include <nytl/flags.hpp>
 #include <optional>

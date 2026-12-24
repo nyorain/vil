@@ -144,7 +144,7 @@ inline void read(LoadBuf& buf, std::string_view& ret) {
 	auto size = read<u64>(buf);
 	auto ptr = reinterpret_cast<const char*>(buf.buf.data());
 	ret = std::string_view(ptr, size);
-	skip(buf.buf, size);
+	nytl::skip(buf.buf, size);
 }
 
 inline void read(LoadBuf& buf, std::string& ret) {

@@ -181,7 +181,7 @@ void do_load(span<void*>& out) {
 
 #endif
 
-vil::span<void*> load_here(vil::LinAllocator& alloc, size_t depth) {
+std::span<void*> load_here(vil::LinAllocator& alloc, size_t depth) {
 	auto ret = alloc.alloc<void*>(depth);
 	do_load(ret);
 	return ret;
